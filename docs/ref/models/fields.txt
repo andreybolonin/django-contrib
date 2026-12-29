@@ -1082,6 +1082,13 @@ The uploaded file's relative URL can be obtained using the
 this calls the :meth:`~django.core.files.storage.Storage.url` method of the
 underlying :class:`~django.core.files.storage.Storage` class.
 
+A string :attr:`~Field.default` specifies the name of a file in the field's
+storage. For example, given
+``FileField(upload_to="photos/", default="defaults/avatar.png")``, instances
+that use the default refer to the same ``defaults/avatar.png`` file.
+Django doesn't check whether the file exists or copy it to ``photos/`` when
+saving the model.
+
 .. _file-upload-security:
 
 Note that whenever you deal with uploaded files, you should pay close attention
