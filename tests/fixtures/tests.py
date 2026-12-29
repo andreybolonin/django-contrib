@@ -935,6 +935,16 @@ class FixtureLoadingTests(DumpDataAssertMixin, TestCase):
             ],
         )
 
+    def test_loaddata_json_memory_error(self):
+        for fmt in ("json", "jsonl"):
+            with (
+                self.subTest(fmt=fmt),
+                mock.patch("sys.stdin", StringIO("{}")),
+                mock.patch("json.loads", side_effect=MemoryError),
+                self.assertRaises(MemoryError),
+            ):
+                management.call_command("loaddata", "-", format=fmt, verbosity=0)
+
     def test_loaddata_error_message(self):
         """
         Loading a fixture which contains an invalid object outputs an error

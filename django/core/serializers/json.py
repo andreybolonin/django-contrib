@@ -68,6 +68,8 @@ class Deserializer(PythonDeserializer):
             stream_or_string = stream_or_string.decode()
         try:
             objects = json.loads(stream_or_string)
+        except MemoryError:
+            raise
         except Exception as exc:
             raise DeserializationError() from exc
         super().__init__(objects, **options)

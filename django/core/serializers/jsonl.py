@@ -64,5 +64,7 @@ class Deserializer(PythonDeserializer):
                 continue
             try:
                 yield json.loads(line)
+            except MemoryError:
+                raise
             except Exception as exc:
                 raise DeserializationError() from exc
